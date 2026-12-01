@@ -1,0 +1,36 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "vellum-8da95",
+          "appId": "1:828868422627:android:eaa0eccbb4d803c99bced6",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "vellum-8da95",
+          "configurations": {
+            "android": "1:828868422627:android:eaa0eccbb4d803c99bced6",
+            "web": "1:828868422627:web:7dc17215c0d49d179bced6"
+          }
+        }
+      }
+    }
+  }
+}

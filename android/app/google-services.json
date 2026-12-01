@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "828868422627",
+    "project_id": "vellum-8da95",
+    "storage_bucket": "vellum-8da95.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:828868422627:android:eaa0eccbb4d803c99bced6",
+        "android_client_info": {
+          "package_name": "br.edu.vellum"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCUVhY-bptloKXADQoOpYkmTMqXHEqCpF0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

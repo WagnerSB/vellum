@@ -1,0 +1,48 @@
+name: vellum
+description: "Caderno de campanha de RPG com um mestre-oráculo movido a Gemini."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^5.1.0
+  firebase_auth: ^7.0.1
+  cloud_firestore: ^7.1.0
+  google_sign_in: ^7.2.0
+  google_generative_ai: ^0.4.7
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  fonts:
+    - family: IMFellEnglish
+      fonts:
+        - asset: assets/fonts/IMFellEnglish-Regular.ttf
+        - asset: assets/fonts/IMFellEnglish-Italic.ttf
+          style: italic
+
+    - family: Alegreya
+      fonts:
+        - asset: assets/fonts/Alegreya-Regular.ttf
+        - asset: assets/fonts/Alegreya-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Alegreya-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Alegreya-Italic.ttf
+          style: italic
+
+    - family: AlegreyaSansSC
+      fonts:
+        - asset: assets/fonts/AlegreyaSansSC-Regular.ttf
+        - asset: assets/fonts/AlegreyaSansSC-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/AlegreyaSansSC-Bold.ttf
+          weight: 700

@@ -1,0 +1,61 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read, write: if false;
+
+      match /campaigns/{campaignId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.title.size() <= 80
+          && request.resource.data.character.name is string
+          && request.resource.data.character.name.size() > 0
+          && request.resource.data.character.name.size() <= 60
+          && request.resource.data.character.ancestryId is string
+          && request.resource.data.character.classId is string
+          && request.resource.data.character.level is int
+          && request.resource.data.character.level >= 1
+          && request.resource.data.character.level <= 20
+          && request.resource.data.character.hp is int
+          && request.resource.data.character.maxHp is int;
+
+        match /items/{itemId} {
+          allow read, delete: if isOwner(uid);
+          allow create, update: if isOwner(uid)
+            && request.resource.data.name is string
+            && request.resource.data.name.size() > 0
+            && request.resource.data.name.size() <= 80
+            && request.resource.data.qty is int
+            && request.resource.data.qty >= 0;
+        }
+
+        match /messages/{msgId} {
+          allow read, delete: if isOwner(uid);
+          allow create: if isOwner(uid)
+            && request.resource.data.role in ['user', 'model']
+            && request.resource.data.text is string
+            && request.resource.data.createdAt is timestamp;
+          allow update: if isOwner(uid)
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['request', 'offers']);
+        }
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
