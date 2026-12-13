@@ -91,6 +91,7 @@ O mestre escreve a narração e, no fim, linhas de comando entre colchetes duplo
 - **Streaming.** O texto aparece enquanto chega, sem mostrar diretivas pela metade.
 - **Contexto.** Ficha, inventário, título e as últimas 12 falas.
 - **Ficha durante o jogo.** O PV fica entre 0 e o máximo. Com 0 PV o personagem fica inconsciente.
+
 ## Dados e segurança
 
 As regras em `firestore.rules` dão acesso apenas ao dono e validam os campos no
@@ -99,6 +100,8 @@ quantidade de item e `createdAt` da mensagem. O texto de uma mensagem não pode
 ser reescrito. Só `request` e `offers` mudam depois de criadas. Apagar uma
 campanha remove itens e mensagens antes, porque o Firestore não exclui
 subcoleções em cascata.
+
+A chave do Gemini entra por `--dart-define` e não fica no repositório. Os arquivos de configuração do Firebase (`lib/firebase_options.dart` e `android/app/google-services.json`) trazem identificadores públicos do app. Quem protege os dados são as regras do Firestore e o Firebase Authentication.
 
 O catálogo do SRD não vai para o banco. Classes, ascendências, tabela de
 progressão e verbetes são constantes em `lib/data/`.
